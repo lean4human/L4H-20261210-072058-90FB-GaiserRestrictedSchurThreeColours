@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-072058-90FB-GaiserRestrictedSchurThreeColours",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For integers $r\\ge 1$ and $k\\ge 2$, and $1\\le \\ell\\le k$, define the restricted generalized Schur number $S_r(k;\\ell)$, when it exists, as the least positive integer $n$ such that every $r$-colouring of $\\{1,\\ldots,n\\}$ contains a monochromatic solution to\n$$\nx_1+x_2+\\cdots+x_k=x_{k+1}\n$$\nwith exactly $\\ell+1$ distinct integers among all $k+1$ entries.\n\nProposition 6.1 of Gaiser's paper establishes $S_3(k;2)\\ge k^3+3k^2+k-1$ for every $k\\ge 2$. Is this bound attained for all sufficiently large $k$? In other words, does there exist an integer $K\\ge 2$ such that for every integer $k\\ge K$,\n$$\nS_3(k;2)=k^3+3k^2+k-1?\n$$",
+          "title": "Gaiser's Open Question 6.2 on three-colour restricted generalized Schur numbers",
+          "value": "The question tests whether the polynomial lower bound from Proposition 6.1 is eventually sharp for three colours and exactly three distinct entries. Its resolution clarifies the threshold behaviour of restricted generalized Schur numbers."
+        },
+        "zh": {
+          "statement": "设整数 $r\\ge 1$、$k\\ge 2$，且 $1\\le \\ell\\le k$。若存在这样的正整数 $n$，则定义受限广义舒尔数 $S_r(k;\\ell)$ 为其中最小的一个，使得对 $\\{1,\\ldots,n\\}$ 的任意 $r$ 色染色，方程\n$$\nx_1+x_2+\\cdots+x_k=x_{k+1}\n$$\n在该区间内存在一个单色解，并且全部 $k+1$ 个变量的取值恰好包含 $\\ell+1$ 个不同的整数。\n\nGaiser 原文命题 6.1 证明，对所有 $k\\ge 2$，均有 $S_3(k;2)\\ge k^3+3k^2+k-1$。对于一切充分大的 $k$，此下界是否能够取到？亦即是否存在整数 $K\\ge 2$，使下式对每个整数 $k\\ge K$ 均成立？\n$$\nS_3(k;2)=k^3+3k^2+k-1\n$$",
+          "title": "Gaiser 开放问题 6.2：三色受限广义舒尔数的最终取值",
+          "value": "该问题考察三色且恰有三个不同取值时，命题 6.1 的多项式下界是否最终精确，解答将阐明受限广义舒尔数的阈值性质。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Collier Gaiser"
+        ],
+        "locator": "arXiv:2608.08789v1, Section 6, Open Question 6.2, printed p. 12.",
+        "path": "README.md",
+        "prior_credit": "Gaiser established the lower bound in Proposition 6.1 and posed its eventual sharpness in Open Question 6.2. TrureTuring formalized the negative answer at the cited fixed declaration. Its seven-block colouring rules out monochromatic solutions with exactly three distinct entries for every $k\\ge 3$ up to $k^3+3k^2+2k-3$.",
+        "revision": "5288c03ee13401b5cd2c911d593058dafc7418dd",
+        "sha256": "a513e24188b22fe76a0797b25156003f3da86dc99b70058192b8625b64c198d1"
+      },
+      "state": "preparing",
+      "target_digest": "3045a678df7b28356312d59b691783080e9bfd150f615d87a5638b518ec98df7"
+    }
+  }
 }
