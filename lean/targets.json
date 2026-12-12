@@ -28,11 +28,11 @@
         "authors": [
           "Collier Gaiser"
         ],
-        "locator": "arXiv:2608.08789v1, Section 6, Open Question 6.2, printed p. 12.",
+        "locator": "Section Six, Open Question Six dot Two, printed page twelve of the first arXiv version.",
         "path": "README.md",
-        "prior_credit": "Gaiser established the lower bound in Proposition 6.1 and posed its eventual sharpness in Open Question 6.2. TrureTuring formalized the negative answer at the cited fixed declaration. Its seven-block colouring rules out monochromatic solutions with exactly three distinct entries for every $k\\ge 3$ up to $k^3+3k^2+2k-3$.",
-        "revision": "5288c03ee13401b5cd2c911d593058dafc7418dd",
-        "sha256": "a513e24188b22fe76a0797b25156003f3da86dc99b70058192b8625b64c198d1"
+        "prior_credit": "Gaiser proved the lower bound in Proposition Six dot One and asked whether it is eventually sharp in Open Question Six dot Two. Trureturing formalized a refutation of the eventual equality in the frozen target. For each number of summands of at least three, its seven-block colouring excludes monochromatic solutions with exactly three distinct values in the interval from one through the cube of the number of summands plus three times its square plus twice that number minus three.",
+        "revision": "7fb2f68cc8310760d07b28ee44c5ae0c3c8d1d54",
+        "sha256": "e7b48f2e71bf97291f57c45e474b1d72d6c36cbbc957b66261fbc3a3aaffd59e"
       },
       "state": "preparing",
       "target_digest": "3045a678df7b28356312d59b691783080e9bfd150f615d87a5638b518ec98df7"
