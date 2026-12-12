@@ -21,6 +21,29 @@ Collier Gaiser, Restricted generalized Schur numbers, arXiv:2608.08789v1 (9 Augu
 
 A colouring is any function from $\{1,\ldots,n\}$ to a set of $r$ colours. All entries of the solution are in this interval and have the same colour. Repetition is allowed, subject to the exact distinct-value count. For $r=3$ and $\ell=2$, Theorem 2.4 ensures existence of $S_3(k;2)$ for all $k\ge 2$.
 
+## Source attribution
+
+Authors: Collier Gaiser
+
+Location: Section Six, Open Question Six dot Two, printed page twelve of the first arXiv version.
+
+Gaiser proved the lower bound in Proposition Six dot One and asked whether it is eventually sharp in Open Question Six dot Two. Trureturing formalized a refutation of the eventual equality in the frozen target. For each number of summands of at least three, its seven-block colouring excludes monochromatic solutions with exactly three distinct values in the interval from one through the cube of the number of summands plus three times its square plus twice that number minus three.
+
+Previous manuscript commit: `5288c03ee13401b5cd2c911d593058dafc7418dd`
+
+## 中文题面
+
+设整数 $r\ge 1$、$k\ge 2$，且 $1\le \ell\le k$。若存在这样的正整数 $n$，则定义受限广义舒尔数 $S_r(k;\ell)$ 为其中最小的一个，使得对 $\{1,\ldots,n\}$ 的任意 $r$ 色染色，方程
+$$
+x_1+x_2+\cdots+x_k=x_{k+1}
+$$
+在该区间内存在一个单色解，并且全部 $k+1$ 个变量的取值恰好包含 $\ell+1$ 个不同的整数。
+
+Gaiser 原文命题 6.1 证明，对所有 $k\ge 2$，均有 $S_3(k;2)\ge k^3+3k^2+k-1$。对于一切充分大的 $k$，此下界是否能够取到？亦即是否存在整数 $K\ge 2$，使下式对每个整数 $k\ge K$ 均成立？
+$$
+S_3(k;2)=k^3+3k^2+k-1
+$$
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
