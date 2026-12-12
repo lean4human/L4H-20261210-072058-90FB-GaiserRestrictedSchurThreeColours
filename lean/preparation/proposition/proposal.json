@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A colouring is any function from $\\{1,\\ldots,n\\}$ to a set of $r$ colours. All entries of the solution are in this interval and have the same colour.",
+      "id": "interval-and-colouring",
+      "lean_fragment": "def gaiserHasMonochromaticSolution (r k ℓ n : ℕ) (c : ℕ → Fin r) : Prop :=\n  ∃ x : Fin (k + 1) → ℕ, (∀ i, 1 ≤ x i ∧ x i ≤ n) ∧\n    (∑ i : Fin k, x i.castSucc) = x (Fin.last k) ∧\n    (Finset.univ.image x).card = ℓ + 1 ∧ ∀ i j, c (x i) = c (x j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "contains a monochromatic solution to\n$$\nx_1+x_2+\\cdots+x_k=x_{k+1}\n$$",
+      "id": "sum-equation",
+      "lean_fragment": "(∑ i : Fin k, x i.castSucc) = x (Fin.last k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with exactly $\\ell+1$ distinct integers among all $k+1$ entries.",
+      "id": "exact-distinct-values",
+      "lean_fragment": "(Finset.univ.image x).card = ℓ + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "define the restricted generalized Schur number $S_r(k;\\ell)$, when it exists, as the least positive integer $n$ such that every $r$-colouring of $\\{1,\\ldots,n\\}$ contains a monochromatic solution",
+      "id": "least-forcing-endpoint",
+      "lean_fragment": "noncomputable def gaiserRestrictedSchur (r k ℓ : ℕ) : ℕ :=\n  sInf {n : ℕ | ∀ c : ℕ → Fin r, gaiserHasMonochromaticSolution r k ℓ n c}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Proposition 6.1 of Gaiser's paper establishes $S_3(k;2)\\ge k^3+3k^2+k-1$ for every $k\\ge 2$. Is this bound attained for all sufficiently large $k$? In other words, does there exist an integer $K\\ge 2$ such that for every integer $k\\ge K$,\n$$\nS_3(k;2)=k^3+3k^2+k-1?\n$$",
+      "id": "eventual-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ K : ℕ, ∀ k ≥ K, gaiserRestrictedSchur 3 k 2 = k ^ 3 + 3 * k ^ 2 + k - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7fb2f68cc8310760d07b28ee44c5ae0c3c8d1d54",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement gives the least endpoint at which every three-colouring admits a solution with the required number of distinct values. It expresses the proposed eventual equality with the cube of the number of summands plus three times its square plus the number of summands minus one.",
+      "credit": "Collier Gaiser proved the lower bound in Proposition Six dot One and posed its eventual sharpness in Open Question Six dot Two. Trureturing later formalized a seven-block colouring that refutes the proposed eventual equality.",
+      "motivation": "Does Gaiser's lower bound for the three-colour restricted generalized Schur number become exact from some number of summands onward? The restriction counts exactly three distinct values across the summands and their sum.",
+      "statement": "For integers $r\\ge 1$ and $k\\ge 2$, and $1\\le \\ell\\le k$, define the restricted generalized Schur number $S_r(k;\\ell)$, when it exists, as the least positive integer $n$ such that every $r$-colouring of $\\{1,\\ldots,n\\}$ contains a monochromatic solution to\n$$\nx_1+x_2+\\cdots+x_k=x_{k+1}\n$$\nwith exactly $\\ell+1$ distinct integers among all $k+1$ entries.\n\nProposition 6.1 of Gaiser's paper establishes $S_3(k;2)\\ge k^3+3k^2+k-1$ for every $k\\ge 2$. Is this bound attained for all sufficiently large $k$? In other words, does there exist an integer $K\\ge 2$ such that for every integer $k\\ge K$,\n$$\nS_3(k;2)=k^3+3k^2+k-1?\n$$",
+      "title": "Gaiser's Open Question 6.2 on three-colour restricted generalized Schur numbers"
+    },
+    "zh": {
+      "contribution": "形式化命题以迫使每种三色染色都出现指定单色解的最小正整数为端点，陈述它是否最终恒等于加数个数的立方加上其平方的三倍，再加上加数个数减一。",
+      "credit": "Collier Gaiser 在命题六点一证明该下界，并在开放问题六点二询问它是否最终能取到。Trureturing 后来形式化了七段染色，并否证了所问的最终恒等式。",
+      "motivation": "Gaiser 给出的三色受限广义舒尔数下界，是否从某个加数个数起对所有更大的加数个数都能取到？这里要求加数及其和的所有取值中恰有三个不同的整数。",
+      "statement": "设整数 $r\\ge 1$、$k\\ge 2$，且 $1\\le \\ell\\le k$。若存在这样的正整数 $n$，则定义受限广义舒尔数 $S_r(k;\\ell)$ 为其中最小的一个，使得对 $\\{1,\\ldots,n\\}$ 的任意 $r$ 色染色，方程\n$$\nx_1+x_2+\\cdots+x_k=x_{k+1}\n$$\n在该区间内存在一个单色解，并且全部 $k+1$ 个变量的取值恰好包含 $\\ell+1$ 个不同的整数。\n\nGaiser 原文命题 6.1 证明，对所有 $k\\ge 2$，均有 $S_3(k;2)\\ge k^3+3k^2+k-1$。对于一切充分大的 $k$，此下界是否能够取到？亦即是否存在整数 $K\\ge 2$，使下式对每个整数 $k\\ge K$ 均成立？\n$$\nS_3(k;2)=k^3+3k^2+k-1\n$$",
+      "title": "Gaiser 开放问题 6.2：三色受限广义舒尔数的最终取值"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-072058-90FB-GaiserRestrictedSchurThreeColours",
+  "review_scope": {
+    "boundary_cases": "The threshold can always be raised to two. At every number of summands in that range the polynomial subtraction is ordinary subtraction, the number exists, and endpoint zero cannot qualify.",
+    "correspondence": {
+      "conclusion": "There is a threshold from which the three-colour value always equals the proposed cubic polynomial, with coefficient three on the square, coefficient one on the number of summands and constant minus one.",
+      "correspondence": "The finite tuple, range inequalities, finite sum, image cardinality and pairwise colour equality encode the solution. The natural-number infimum selects the least forcing endpoint, and the two outer quantifiers express the eventual equality.",
+      "definitions": "Section One defines finite interval colourings, the additive equation and its exact distinct-value count. The restricted generalized Schur number is the first endpoint forcing a qualifying solution in every colouring.",
+      "hypotheses": "There are three available colours and exactly three distinct values in the solution. The number of summands ranges over integers at least two in the source, and Theorem Two dot Four ensures that the number exists there.",
+      "reviewer": "site-review-FsPdLbJMo3f_BqH2SHPl6v07pFqJ3hOt8u-ZAKlscx4",
+      "scope": "The statement covers all sufficiently large numbers of summands for the three-colour restriction parameter two. Proposition Six dot One supplies the background bound. Open Question Six dot Four asks independent two-colour threshold questions.",
+      "source_statement": "Open Question Six dot Two on printed page twelve asks whether the lower bound in Proposition Six dot One is attained for all sufficiently large numbers of summands."
+    },
+    "dependencies": "The Lean target uses Mathlib's finite tuple, sum, finite image cardinality and natural-number infimum. The target threshold is eventual. The source existence theorem explains the positive least endpoint in range, and the independently cited result supplies the proof of the negation.",
+    "domains": "The paper uses positive integers and arbitrary maps to the colour set. Lean takes naturals and restricts tuple entries to the positive interval. Fin r gives the same finite set of possible colours after relabeling.",
+    "nonvacuity": "A colour set of size three admits constant maps and extensions of all finite interval colourings. Theorem Two dot Four gives a finite forcing endpoint at every number of summands in the source range.",
+    "preparer": "site-publication-7fb2f68cc8310760d07b28ee44c5ae0c3c8d1d54",
+    "reviewer": "site-review-FsPdLbJMo3f_BqH2SHPl6v07pFqJ3hOt8u-ZAKlscx4",
+    "source_sha256": "e7b48f2e71bf97291f57c45e474b1d72d6c36cbbc957b66261fbc3a3aaffd59e",
+    "target_digest": "3045a678df7b28356312d59b691783080e9bfd150f615d87a5638b518ec98df7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Collier Gaiser"
+    ],
+    "locator": "Section Six, Open Question Six dot Two, printed page twelve of the first arXiv version.",
+    "path": "README.md",
+    "prior_credit": "Gaiser proved the lower bound in Proposition Six dot One and asked whether it is eventually sharp in Open Question Six dot Two. Trureturing formalized a refutation of the eventual equality in the frozen target. For each number of summands of at least three, its seven-block colouring excludes monochromatic solutions with exactly three distinct values in the interval from one through the cube of the number of summands plus three times its square plus twice that number minus three.",
+    "revision": "7fb2f68cc8310760d07b28ee44c5ae0c3c8d1d54",
+    "sha256": "e7b48f2e71bf97291f57c45e474b1d72d6c36cbbc957b66261fbc3a3aaffd59e"
+  },
+  "source_digest": "e7b48f2e71bf97291f57c45e474b1d72d6c36cbbc957b66261fbc3a3aaffd59e",
+  "sources": {
+    "README.md": {
+      "sha256": "e7b48f2e71bf97291f57c45e474b1d72d6c36cbbc957b66261fbc3a3aaffd59e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- A monochromatic solution with exactly ℓ + 1 distinct entries in {1, ..., n}. -/\ndef gaiserHasMonochromaticSolution (r k ℓ n : ℕ) (c : ℕ → Fin r) : Prop :=\n  ∃ x : Fin (k + 1) → ℕ, (∀ i, 1 ≤ x i ∧ x i ≤ n) ∧\n    (∑ i : Fin k, x i.castSucc) = x (Fin.last k) ∧\n    (Finset.univ.image x).card = ℓ + 1 ∧ ∀ i j, c (x i) = c (x j)\n\n/-- Restricted generalized Schur number. -/\nnoncomputable def gaiserRestrictedSchur (r k ℓ : ℕ) : ℕ :=\n  sInf {n : ℕ | ∀ c : ℕ → Fin r, gaiserHasMonochromaticSolution r k ℓ n c}\n\n/-- Gaiser's Open Question 6.2. -/\ndef wishpool_target_prop : Prop :=\n  ∃ K : ℕ, ∀ k ≥ K, gaiserRestrictedSchur 3 k 2 = k ^ 3 + 3 * k ^ 2 + k - 1\n",
+    "state": "preparing",
+    "target_digest": "3045a678df7b28356312d59b691783080e9bfd150f615d87a5638b518ec98df7"
+  },
+  "target_id": "proposition"
+}
