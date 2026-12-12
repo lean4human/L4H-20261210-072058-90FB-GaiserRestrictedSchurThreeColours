@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At endpoint zero, a tuple of the required length has an entry and cannot satisfy the interval inequalities. A constant colouring exists because the available colour set is nonempty.",
+      "clause": "interval-and-colouring",
+      "conclusion": "The range inequalities and pairwise colour equality make the tuple a solution entirely within one colour class of the prescribed interval.",
+      "definitions": "A map from the natural numbers to the finite type of colours is evaluated only at positive entries at most the endpoint. Identifying the finite type with the paper's colour labels gives precisely the same colourings on the interval.",
+      "dependencies": "The interval uses natural order and the colour set uses Fin. This part of the definition uses no arithmetic Ramsey existence result.",
+      "hypotheses": "The original definition uses a positive number of available colours. Any map on the finite interval extends to the natural numbers by assigning a fixed colour outside it.",
+      "nonvacuity": "Constant maps and arbitrary finite colourings occur among the maps in Lean. In the question there are three available colours and the interval semantics do apply.",
+      "quantifiers": "The outer endpoint definition ranges over all colourings. For every colouring, the forcing condition requires a witness tuple with all entries in the interval and equal colour for every pair of entries.",
+      "scope_and_credit": "These conventions come from Gaiser's first section and apply to the exact three-colour question on printed page twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the source boundary of two summands the indexed sum has two terms and the right side is the third entry.",
+      "clause": "sum-equation",
+      "conclusion": "The sum of the first k entries equals the final entry, exactly as in equation one of the source.",
+      "definitions": "The indices from Fin k, mapped by castSucc, enumerate the first k entries once each. Fin.last k denotes the separate entry on the right of the equation.",
+      "dependencies": "This fragment uses the finite sum over Fin k supplied by Mathlib and the standard inclusion into Fin of the next size.",
+      "hypotheses": "All entries are positive and at most the endpoint, and in the original question there are at least two summands once the threshold is raised to two.",
+      "nonvacuity": "The sum constraint is enforced along with the interval, exact cardinality, and same-colour conditions for a common witness.",
+      "quantifiers": "The existential tuple has one natural entry for each of the summands and one final entry. The equation constrains that same tuple for each colouring.",
+      "scope_and_credit": "Equation one is Gaiser's underlying equation for the paper's restricted generalized Schur numbers, including Open Question Six dot Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At two summands, exactly three total values means that all three coordinates must be distinct. For larger numbers of summands repetition is allowed within the fixed count.",
+      "clause": "exact-distinct-values",
+      "conclusion": "The equality of cardinalities requires exactly three distinct values at that specialization, counting the right-hand side.",
+      "definitions": "The finite image of the tuple removes duplicate values. Its cardinality is the number of distinct integers among all coordinates.",
+      "dependencies": "The cardinality calculation uses the image of Finset.univ. The relaxed restricted number introduced later in the paper uses a different predicate.",
+      "hypotheses": "The source allows repeated summands and imposes exact cardinality. In the main question the restriction parameter is two.",
+      "nonvacuity": "The count is achievable for positive solutions in the specialized domain. Gaiser's Theorem Two dot Four supplies forcing for all colourings at some finite endpoint.",
+      "quantifiers": "The image is taken over every coordinate of the existential witness, including the final entry that gives the value of the sum.",
+      "scope_and_credit": "The exact count follows Gaiser's first-section definition. The two relaxed and exact two-colour threshold variants belong to Open Question Six dot Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean gives an infimum even on an empty set. In the specialized range after raising the threshold to two, the source existence theorem rules out this case.",
+      "clause": "least-forcing-endpoint",
+      "conclusion": "The infimum in Lean is the least positive endpoint with the forcing property in the range quantified by Gaiser's question.",
+      "definitions": "The natural-number infimum of a nonempty set is its least member. Endpoint zero is excluded in this domain by tuple positivity and the existence of a constant colouring.",
+      "dependencies": "Mathlib supplies the natural-number infimum. The source's Theorem Two dot Four justifies using the least endpoint interpretation in the relevant range.",
+      "hypotheses": "For three colours and restriction parameter two, the parameter falls within the definition for every number of summands at least two. Theorem Two dot Four then makes the forcing set nonempty.",
+      "nonvacuity": "The source existence theorem gives a finite endpoint for each number of summands in the intended range, and endpoint zero never qualifies there.",
+      "quantifiers": "For each fixed number of colours, number of summands and restriction parameter, the set contains precisely the endpoints such that every colouring admits a qualifying witness.",
+      "scope_and_credit": "The least endpoint and its specialized existence are attributed to Gaiser's first section and Theorem Two dot Four on printed page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A Lean witness of zero or one can be raised to two without affecting any assertion in the new range. In that range the polynomial is positive, so natural subtraction agrees with subtraction in the integer expression.",
+      "clause": "eventual-equality",
+      "conclusion": "The target states eventual equality with the polynomial. The fixed Trureturing theorem negates this entire proposition.",
+      "definitions": "The expression uses the restricted generalized Schur number with three available colours and exactly three distinct values in a qualifying tuple. The right side is the cube plus three times the square plus the number of summands minus one.",
+      "dependencies": "The target uses the two preceding Lean definitions. The import in the separate solution cites the fixed theorem whose claim uses the same definitions and threshold.",
+      "hypotheses": "The source gives the polynomial as a lower bound for all numbers of summands at least two. That proposition supplies context and places no additional premise on the eventual equality.",
+      "nonvacuity": "For any proposed finite threshold the universal range contains all natural numbers from that threshold onward, including numbers in the range where the source ensures existence.",
+      "quantifiers": "One threshold must work for every number of summands at least that threshold. An admissible threshold can be increased to the larger of itself and two.",
+      "scope_and_credit": "Collier Gaiser proved the lower bound in Proposition Six dot One and posed the full eventual equality in Open Question Six dot Two. Trureturing supplied the later formal refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "71daa490f7d26f1ea35b235cd4b385d1199a89322c43ccae5583e6df34677576",
+  "repository": "lean4human/L4H-20261210-072058-90FB-GaiserRestrictedSchurThreeColours",
+  "reviewer_operation": "site-review-FsPdLbJMo3f_BqH2SHPl6v07pFqJ3hOt8u-ZAKlscx4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I traced the positive interval, unrestricted choice of colouring, additive equation and exact count across all entries to Section One, and matched each component with the frozen Lean definitions. Theorem Two dot Four shows that the forcing set has a positive least endpoint for three colours and restriction parameter two whenever there are at least two summands. Proposition Six dot One supplies the proposed lower bound. The existential threshold and universal tail in Lean express Open Question Six dot Two because a threshold can be raised to two. The fixed Trureturing result refutes the entire eventual equality. The two-colour thresholds in Open Question Six dot Four are separate questions.",
+  "source_digest": "e7b48f2e71bf97291f57c45e474b1d72d6c36cbbc957b66261fbc3a3aaffd59e",
+  "target_id": "proposition"
+}
